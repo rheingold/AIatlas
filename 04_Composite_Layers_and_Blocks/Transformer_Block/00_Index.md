@@ -1,29 +1,41 @@
 ---
 title: Transformer Block
 status: explained
-requires:
-  - Attention
-  - MLP
-  - Residual Connections
-  - LayerNorm
-enables:
-  - GPT
-  - Decoder-only Transformer
+requires: [Attention, MLP, LayerNorm]
+enables: [GPT]
 ---
-
 
 # Transformer Block
 
-Core pipeline:
+## Why
+The transformer lets every token communicate with every other token while remaining highly parallel on GPUs.
 
-Input
-→ Attention (Q,K,V)
-→ Wo projection
-→ Residual
-→ LayerNorm
-→ Feed Forward Network (MLP)
-→ Residual
-→ Output
+## Intuition
+Each token alternates between **asking other tokens for information** (attention) and **thinking privately about what it has learned** (MLP).
 
-A decoder-only LLM repeats this block many times.
-Early layers tend to process lower-level linguistic structure while later layers encode increasingly abstract relationships useful for next-token prediction.
+## Information Flow
+Embedding → Q,K,V → Attention → Wo → Residual → LayerNorm → MLP → Residual → Next Block.
+
+## Mathematics
+Q=XWq
+K=XWk
+V=XWv
+
+Attention = softmax(QKᵀ/√d)V
+
+Output = Attention·Wo
+
+Then a two-layer feed-forward network transforms each token independently.
+
+## Walkthrough
+During prompt processing every prompt token creates K and V entries.
+During generation only the newest token computes a fresh query against cached keys.
+
+## Software
+PyTorch → GGUF → llama.cpp / LM Studio / Ollama.
+
+## Hardware
+Mostly GEMMs plus memory traffic.
+
+## Summary
+Attention exchanges information between tokens. MLP computes richer features within each token.

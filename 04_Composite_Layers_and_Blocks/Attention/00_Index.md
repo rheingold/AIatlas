@@ -1,31 +1,26 @@
 ---
 title: Attention
 status: explained
-requires:
-  - Matrix Multiplication
-  - Softmax
-  - Embeddings
-enables:
-  - Transformer Block
-  - KV Cache
 ---
-
 
 # Attention
 
-Attention lets one token gather information from other tokens.
+## Human analogy
+Library:
+- Query = what book am I searching for?
+- Key = catalogue entry.
+- Value = book contents.
 
-Pipeline:
+## Mathematics
+Q=XWq
+K=XWk
+V=XWv
 
-1. Compute **Q=XWq**, **K=XWk**, **V=XWv**.
-2. Compute similarity **QKᵀ**.
-3. Apply **Softmax** to obtain attention weights.
-4. Multiply by **V** to obtain a context-aware representation.
+A=softmax(QKᵀ)
 
-Conceptually:
+Output=AV
 
-- **Q** = what am I looking for?
-- **K** = how can others find me?
-- **V** = what information do I provide?
+## Tiny example
+If 'capital' matches 'Prague' much better than 'Norway', softmax assigns more weight to Prague's value vector.
 
-Attention is communication **between tokens**.
+Attention is communication between tokens.

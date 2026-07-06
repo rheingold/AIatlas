@@ -1,5 +1,3 @@
-# The Atlas of Artificial Intelligence
+# AI Atlas Project
 
-This repository mirrors the Atlas structure.
-
-Each chapter starts with machine-readable metadata (for authoring) followed by book content.
+See `_meta/Atlas_Context.md` before authoring.
